@@ -1,0 +1,1 @@
+SELECT substr(o.order_purchase_timestamp,1,7) AS month, COUNT(DISTINCT o.order_id) AS orders, ROUND(SUM(i.price),2) AS item_revenue FROM orders o JOIN order_items i ON i.order_id=o.order_id WHERE o.order_status='delivered' GROUP BY 1 ORDER BY 1;
